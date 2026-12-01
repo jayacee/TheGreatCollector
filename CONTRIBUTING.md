@@ -1,6 +1,8 @@
 # Contributing
 
-This project is not actively being maintained. Please fork this repository for any further development.
+This project is not actively being maintained - please fork this repository for any further development. 
+
+This page is for recommended guidelines for contributing to this project.
 
 ## Setting up
 
