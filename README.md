@@ -312,21 +312,9 @@ samples/     synthetic sample capture
 docs/        design documents and assessment
 ```
 
-## Roadmap
-
-* **In-process sensor (phase 3):** a DLL injected into processes for exact socket and pipe bytes, TLS
-  plaintext (Schannel), and dynamic API calls with call stacks.
-* Call stacks and cross-process memory allocation from kernel ETW.
-* Named-pipe activity, a per-process exit summary, the Windows Security event log, and a persistence inventory.
-* Network metadata (TLS SNI/JA4, HTTP host) computed in the sensor.
-* Viewer: name resolution, Expert Info, Apply as Column, I/O graph.
-
-[docs/FEATURE-ASSESSMENT.md](docs/FEATURE-ASSESSMENT.md) has the ranked list with rationale.
-
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), especially the rules for changing
-the wire protocol. Please report security issues privately, as described in [SECURITY.md](SECURITY.md).
+Please fork this repository for contributions, as this repository is not actively being maintained. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on modifying this project.
 
 ## License
 
