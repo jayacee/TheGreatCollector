@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="TheGreatCollector.vcxproj" Id="0b083a71-1e97-48de-90e0-f18490962d0b" />
+  <Project Path="TheGreatCollectorUM.vcxproj" Id="5a7c2e19-8d3b-4f6a-b1c4-2e9d7f0a3b61" />
+  <Project Path="client/TgcClient.vcxproj" Id="3e2d4c5b-6a7f-4b8c-9d0e-1f2a3b4c5d6e" />
+  <!-- Requires the WDK; remove this line if the WDK is not installed. -->
+  <Project Path="driver/TgcDriver.vcxproj" Id="7c1e5a2b-3d4f-4e6a-9b8c-1a2b3c4d5e6f" />
+</Solution>

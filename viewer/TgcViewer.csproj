@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- TheGreatCollector telemetry viewer (WinForms).
+       Targets .NET Framework 4.8, which ships with Windows 10/11, so it runs on the endpoint
+       without installing a runtime. Build with Visual Studio or `dotnet build` (the SDK restores
+       the 4.8 reference assemblies), or without any SDK via build-viewer.ps1 (Roslyn csc). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>TgcViewer</AssemblyName>
+    <RootNamespace>TgcViewer</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- 64-bit on 64-bit Windows: a 1,000,000-record buffer does not fit in a 32-bit process -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+</Project>

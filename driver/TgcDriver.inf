@@ -1,0 +1,80 @@
+;
+; TgcDriver.inf - TheGreatCollector kernel sensor (minifilter + WFP callouts)
+;
+; Install (test-signed, elevated):
+;   bcdedit /set testsigning on           (reboot)
+;   pnputil /add-driver TgcDriver.inf /install   -or-   right-click > Install
+;   sc start TgcDriver                     (or: fltmc load TgcDriver)
+;
+; Altitude 385100 is inside the FSFilter Activity Monitor range (360000-389999).
+; A production build must request its own altitude from Microsoft.
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = "ActivityMonitor"
+ClassGuid   = {b86dff51-a31e-4bac-b3cf-e8cfe75c9fc2}
+Provider    = %ManufacturerName%
+DriverVer   = 11/30/2026,1.0.0.0       ; stamped manually (build.cmd does not run stampinf)
+CatalogFile = TgcDriver.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir         = 12
+TgcDriver.DriverFiles  = 12
+
+[DefaultInstall.NTamd64]
+OptionDesc = %ServiceDescription%
+CopyFiles  = TgcDriver.DriverFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService = %ServiceName%,,TgcDriver.Service
+
+[DefaultUninstall.NTamd64]
+LegacyUninstall = 1
+DelFiles        = TgcDriver.DriverFiles
+
+[DefaultUninstall.NTamd64.Services]
+DelService = %ServiceName%,0x200
+
+[TgcDriver.Service]
+DisplayName      = %ServiceName%
+Description      = %ServiceDescription%
+ServiceBinary    = %12%\%DriverName%.sys
+Dependencies     = "FltMgr"
+ServiceType      = 2                    ; SERVICE_FILE_SYSTEM_DRIVER
+StartType        = 3                    ; SERVICE_DEMAND_START while the driver is unproven. A crashing
+                                        ; system-start driver crashes every boot. install.ps1 -BootStart
+                                        ; switches to 1 (SERVICE_SYSTEM_START, early-boot visibility).
+ErrorControl     = 1
+LoadOrderGroup   = "FSFilter Activity Monitor"
+AddReg           = TgcDriver.AddRegistry
+
+[TgcDriver.AddRegistry]
+HKR,"Parameters","SupportedFeatures",0x00010001,0x3
+HKR,"Parameters","EnableMask",0x00010001,0x00000FDF
+HKR,"Parameters","MaxQueueMB",0x00010001,128
+HKR,"Parameters","AllowedClientImage",0x00000000,"\Program Files\TheGreatCollector\TheGreatCollector.exe"
+HKR,"Parameters\Instances","DefaultInstance",0x00000000,%DefaultInstance%
+HKR,"Parameters\Instances\"%Instance1.Name%,"Altitude",0x00000000,%Instance1.Altitude%
+HKR,"Parameters\Instances\"%Instance1.Name%,"Flags",0x00010001,%Instance1.Flags%
+
+[TgcDriver.DriverFiles]
+%DriverName%.sys
+
+[SourceDisksFiles]
+TgcDriver.sys = 1,,
+
+[SourceDisksNames]
+1 = %DiskId1%,,,
+
+[Strings]
+ManufacturerName    = "TheGreatCollector"
+ServiceDescription  = "TheGreatCollector telemetry sensor"
+ServiceName         = "TgcDriver"
+DriverName          = "TgcDriver"
+DiskId1             = "TheGreatCollector Installation Disk"
+DefaultInstance     = "TheGreatCollector Instance"
+Instance1.Name      = "TheGreatCollector Instance"
+Instance1.Altitude  = "385100"
+Instance1.Flags     = 0x0
