@@ -1,15 +1,6 @@
 # Contributing
 
-Thank you for helping. Bug reports, coverage gaps, new decoders, viewer features and documentation
-fixes are all welcome.
-
-## Before you start
-
-* **Security issues** go through [SECURITY.md](SECURITY.md), not public issues.
-* For anything larger than a bug fix (a new record type, a new collector, a protocol change), please
-  open an issue first, so the design can be agreed before you write the code.
-* The design documents in [`docs/`](docs) explain why things are the way they are. The
-  user-mode blueprint is the place to start.
+This project is not actively being maintained. Please fork this repository for any further development.
 
 ## Setting up
 
@@ -56,12 +47,3 @@ and cite the manifest or document when a field name or behaviour is surprising.
 manifest layout. Spool, content and packet changes go in `tests/phase2_selftest.cpp`. Viewer changes
 should be checked with the automation switches (`--report`, `--screenshot`, `--filter-test`; see
 `viewer/Program.cs`).
-
-## Pull requests
-
-* One logical change per pull request, with a description of what changed, why, and how you tested it.
-* `.\build.ps1 -UserMode` must build with no warnings, and `.\tests\build-tests.ps1` must pass.
-* Update the README or `docs/` when behaviour, options or the record format change, and add a line to
-  [CHANGELOG.md](CHANGELOG.md) under *Unreleased*.
-
-By contributing you agree that your contributions are licensed under the [MIT License](LICENSE).
